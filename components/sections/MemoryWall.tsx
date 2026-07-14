@@ -22,7 +22,7 @@ export function MemoryWall() {
                 alt={photo.caption}
                 width={640}
                 height={760}
-                className="aspect-[4/5] w-full rounded-sm object-cover"
+                className="h-auto w-full rounded-sm"
               />
               <figcaption className="mt-4 font-display text-2xl">{photo.caption}</figcaption>
             </motion.figure>
