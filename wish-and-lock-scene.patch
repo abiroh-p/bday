@@ -1,0 +1,510 @@
+diff --git a/app/page.tsx b/app/page.tsx
+index bea5bd7..40c4c5f 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -3,11 +3,11 @@
+ import dynamic from "next/dynamic";
+ import { BirthdayCake } from "@/components/sections/BirthdayCake";
+ import { FinalLetter } from "@/components/sections/FinalLetter";
+-import { FloatingQuotes } from "@/components/sections/FloatingQuotes";
+ import { FunnyChat } from "@/components/sections/FunnyChat";
+ import { IntroSection } from "@/components/sections/IntroSection";
+ import { JourneyTimeline } from "@/components/sections/JourneyTimeline";
+ import { LastSurprise } from "@/components/sections/LastSurprise";
++import { LockedReward } from "@/components/sections/LockedReward";
+ import { MemoryBalloons } from "@/components/sections/MemoryBalloons";
+ import { MemoryWall } from "@/components/sections/MemoryWall";
+ import { ReasonsFlipCards } from "@/components/sections/ReasonsFlipCards";
+@@ -32,7 +32,7 @@ export default function Page() {
+       <ReasonsFlipCards />
+       <FunnyChat />
+       <WishConstellation />
+-      <FloatingQuotes />
++      <LockedReward />
+       <BirthdayCake />
+       <FinalLetter />
+       <LastSurprise />
+diff --git a/components/sections/FloatingQuotes.tsx b/components/sections/FloatingQuotes.tsx
+deleted file mode 100644
+index ff6bfa7..0000000
+--- a/components/sections/FloatingQuotes.tsx
++++ /dev/null
+@@ -1,22 +0,0 @@
+-"use client";
+-
+-import { GlassCard } from "@/components/ui/GlassCard";
+-import { siteContent } from "@/lib/content";
+-
+-export function FloatingQuotes() {
+-  return (
+-    <section id="quotes" className="cinematic-section" data-scene>
+-      <div className="section-shell">
+-        <p className="text-sm uppercase tracking-[0.35em] text-stargold/80">Scene 07</p>
+-        <h2 className="mt-4 font-display text-5xl text-white sm:text-7xl">Little lines for a luminous heart</h2>
+-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+-          {siteContent.quotes.map((quote, index) => (
+-            <GlassCard key={`${quote}-${index}`} className="animate-float p-7">
+-              <p className="font-display text-3xl leading-10 text-white">“{quote}”</p>
+-            </GlassCard>
+-          ))}
+-        </div>
+-      </div>
+-    </section>
+-  );
+-}
+diff --git a/components/sections/LockedReward.tsx b/components/sections/LockedReward.tsx
+new file mode 100644
+index 0000000..af6f7fa
+--- /dev/null
++++ b/components/sections/LockedReward.tsx
+@@ -0,0 +1,157 @@
++"use client";
++
++import { type FormEvent, useState } from "react";
++import { AnimatePresence, motion } from "framer-motion";
++import { GlassCard } from "@/components/ui/GlassCard";
++import { siteContent } from "@/lib/content";
++import { useReducedMotion } from "@/hooks/useReducedMotion";
++
++type Status = "idle" | "wrong" | "correct";
++
++// Small burst of sparks that plays once when the lock opens.
++function UnlockBurst() {
++  const sparks = Array.from({ length: 10 }, (_, index) => {
++    const angle = (index / 10) * Math.PI * 2;
++    return {
++      id: index,
++      x: Math.cos(angle) * 60,
++      y: Math.sin(angle) * 60,
++      delay: (index % 5) * 0.02,
++    };
++  });
++
++  return (
++    <>
++      {sparks.map((spark) => (
++        <motion.span
++          key={spark.id}
++          className="pointer-events-none absolute left-1/2 top-1/2 size-1.5 rounded-full bg-stargold shadow-[0_0_12px_rgba(250,204,21,0.9)]"
++          initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
++          animate={{ x: spark.x, y: spark.y, opacity: 0, scale: 0.4 }}
++          transition={{ duration: 0.8, delay: spark.delay, ease: "easeOut" }}
++          aria-hidden
++        />
++      ))}
++    </>
++  );
++}
++
++export function LockedReward() {
++  const reducedMotion = useReducedMotion();
++  const [value, setValue] = useState("");
++  const [status, setStatus] = useState<Status>("idle");
++
++  const { question, answer, rewardMessage } = siteContent.lockPuzzle;
++  const isCorrect = status === "correct";
++
++  function handleSubmit(event: FormEvent<HTMLFormElement>) {
++    event.preventDefault();
++    if (isCorrect) return;
++
++    const normalized = value.trim().toLowerCase();
++    if (normalized.length > 0 && normalized === answer.trim().toLowerCase()) {
++      setStatus("correct");
++    } else {
++      setStatus("wrong");
++    }
++  }
++
++  return (
++    <section id="lock" className="cinematic-section" data-scene>
++      <div className="section-shell flex flex-col items-center text-center">
++        <p className="text-sm uppercase tracking-[0.35em] text-stargold/80">Scene 07</p>
++        <h2 className="mt-4 font-display text-5xl text-white sm:text-7xl">One little lock</h2>
++        <p className="mt-3 max-w-md text-sm leading-7 text-white/60">
++          Solve it, and the sky will hand you a key.
++        </p>
++
++        <div className="relative mt-14 grid place-items-center">
++          <svg viewBox="0 0 100 100" className="size-24" aria-hidden>
++            <motion.path
++              d="M30 45 V32 a20 20 0 0 1 40 0 V45"
++              fill="none"
++              strokeWidth="6"
++              strokeLinecap="round"
++              stroke={isCorrect ? "#facc15" : "rgba(255,255,255,0.55)"}
++              style={{ transformOrigin: "70px 45px" }}
++              animate={{ rotate: isCorrect ? -35 : 0 }}
++              transition={{ type: "spring", stiffness: 130, damping: 12 }}
++            />
++            <motion.rect
++              x="22"
++              y="45"
++              width="56"
++              height="42"
++              rx="8"
++              animate={{
++                fill: isCorrect ? "#facc15" : "rgba(255,255,255,0.92)",
++                scale: isCorrect ? 1.04 : 1,
++              }}
++              style={{ transformOrigin: "50px 66px" }}
++              transition={{ duration: 0.4 }}
++            />
++            <circle cx="50" cy="64" r="5" fill="#050816" />
++            <rect x="47" y="64" width="6" height="12" rx="3" fill="#050816" />
++          </svg>
++          {isCorrect && !reducedMotion && <UnlockBurst />}
++        </div>
++
++        <AnimatePresence mode="wait">
++          {!isCorrect ? (
++            <motion.form
++              key="puzzle"
++              onSubmit={handleSubmit}
++              initial={{ opacity: 0, y: 12 }}
++              animate={{
++                opacity: 1,
++                y: 0,
++                x: status === "wrong" && !reducedMotion ? [0, -8, 8, -8, 0] : 0,
++              }}
++              exit={{ opacity: 0, y: -12 }}
++              transition={{ duration: status === "wrong" ? 0.4 : 0.5 }}
++              className="mt-10 flex w-full max-w-sm flex-col items-center gap-4"
++            >
++              <p className="font-display text-4xl text-white">{question}</p>
++              <input
++                type="text"
++                inputMode="numeric"
++                value={value}
++                onChange={(event) => {
++                  setValue(event.target.value);
++                  if (status === "wrong") setStatus("idle");
++                }}
++                placeholder="Your answer"
++                aria-label="Your answer"
++                className="w-full rounded-md border border-white/20 bg-white/10 px-4 py-3 text-center text-lg text-white placeholder-white/40 outline-none focus:border-stargold focus:ring-2 focus:ring-stargold/60"
++              />
++              <button
++                type="submit"
++                className="rounded-md bg-stargold px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-midnight shadow-gold transition hover:scale-105"
++              >
++                Unlock
++              </button>
++              <p className="min-h-5 text-sm text-roseglow" aria-live="polite">
++                {status === "wrong" ? "Hmm, not quite. Try again." : ""}
++              </p>
++            </motion.form>
++          ) : (
++            <motion.div
++              key="reward"
++              initial={{ opacity: 0, scale: 0.9, y: 16 }}
++              animate={{ opacity: 1, scale: 1, y: 0 }}
++              transition={{ duration: 0.5, delay: 0.2 }}
++              className="mt-10 w-full max-w-md"
++            >
++              <GlassCard className="p-8">
++                <p className="text-sm uppercase tracking-[0.3em] text-stargold/80">Key found</p>
++                <p className="mt-3 font-display text-2xl leading-9 text-white sm:text-3xl">
++                  {rewardMessage}
++                </p>
++              </GlassCard>
++            </motion.div>
++          )}
++        </AnimatePresence>
++      </div>
++    </section>
++  );
++}
+diff --git a/components/sections/WishConstellation.tsx b/components/sections/WishConstellation.tsx
+index 906cbf4..75f787c 100644
+--- a/components/sections/WishConstellation.tsx
++++ b/components/sections/WishConstellation.tsx
+@@ -1,43 +1,208 @@
+ "use client";
+ 
+-import { useState } from "react";
++import { useMemo, useRef, useState } from "react";
++import { AnimatePresence, motion } from "framer-motion";
+ import { GlassCard } from "@/components/ui/GlassCard";
+ import { siteContent } from "@/lib/content";
++import { useReducedMotion } from "@/hooks/useReducedMotion";
+ 
+-const positions = [
+-  "left-[18%] top-[26%]",
+-  "left-[42%] top-[44%]",
+-  "left-[66%] top-[24%]",
+-  "left-[78%] top-[58%]",
++// Hand-placed scatter slots so stars read as an organic constellation
++// rather than a grid. Extra wishes beyond this list wrap with a small
++// deterministic jitter so nothing overlaps.
++const SCATTER_SLOTS: [number, number][] = [
++  [12, 22],
++  [30, 10],
++  [48, 26],
++  [64, 14],
++  [80, 24],
++  [92, 40],
++  [8, 52],
++  [24, 66],
++  [40, 48],
++  [58, 64],
++  [74, 50],
++  [88, 66],
+ ];
+ 
++function getPosition(index: number) {
++  const base = SCATTER_SLOTS[index % SCATTER_SLOTS.length];
++  const wrap = Math.floor(index / SCATTER_SLOTS.length);
++  const jitterX = ((wrap * 7) % 9) - 4;
++  const jitterY = ((wrap * 11) % 9) - 4;
++  return {
++    left: Math.min(94, Math.max(6, base[0] + jitterX)),
++    top: Math.min(72, Math.max(8, base[1] + jitterY)),
++  };
++}
++
++// How far (in normalized 0-100 viewBox units) to pull each line endpoint
++// back from the star's center so the line visibly touches the star's rim
++// instead of disappearing underneath its center.
++const STAR_TOUCH_RADIUS = 2.6;
++
++function trimLineToStarEdges(
++  from: { left: number; top: number },
++  to: { left: number; top: number },
++) {
++  const dx = to.left - from.left;
++  const dy = to.top - from.top;
++  const distance = Math.hypot(dx, dy) || 1;
++  const ux = dx / distance;
++  const uy = dy / distance;
++  const clamp = Math.min(STAR_TOUCH_RADIUS, distance / 2 - 0.1);
++  return {
++    x1: from.left + ux * clamp,
++    y1: from.top + uy * clamp,
++    x2: to.left - ux * clamp,
++    y2: to.top - uy * clamp,
++  };
++}
++
++// Purely decorative backdrop stars, deterministic so there's no
++// server/client hydration mismatch.
++const BACKDROP_STARS = Array.from({ length: 45 }, (_, index) => ({
++  id: index,
++  left: (index * 53) % 100,
++  top: (index * 37) % 100,
++  size: 1 + ((index * 17) % 2),
++  delay: (index % 10) * 0.35,
++}));
++
+ export function WishConstellation() {
+-  const [activeWish, setActiveWish] = useState(siteContent.wishes[0]);
++  const reducedMotion = useReducedMotion();
++  const [activeIndex, setActiveIndex] = useState(0);
++  const previousIndexRef = useRef<number | null>(null);
++
++  const positions = useMemo(
++    () => siteContent.wishes.map((_, index) => getPosition(index)),
++    [],
++  );
++
++  const activeWish = siteContent.wishes[activeIndex];
++  const previousIndex = previousIndexRef.current;
++  const linePath =
++    previousIndex !== null
++      ? { from: positions[previousIndex], to: positions[activeIndex] }
++      : null;
++
++  function selectWish(index: number) {
++    if (index === activeIndex) return;
++    previousIndexRef.current = activeIndex;
++    setActiveIndex(index);
++  }
+ 
+   return (
+     <section id="wishes" className="cinematic-section" data-scene>
+       <div className="section-shell">
+         <p className="text-sm uppercase tracking-[0.35em] text-stargold/80">Scene 06</p>
+         <h2 className="mt-4 font-display text-5xl text-white sm:text-7xl">Wish constellation</h2>
+-        <div className="relative mt-12 min-h-[520px] overflow-hidden rounded-lg border border-white/10 bg-midnight/60">
+-          <svg className="absolute inset-0 size-full opacity-50" viewBox="0 0 100 100" aria-hidden>
+-            <polyline points="18,26 42,44 66,24 78,58" fill="none" stroke="rgba(250,204,21,.65)" strokeWidth="0.35" />
+-          </svg>
+-          {siteContent.wishes.map((wish, index) => (
+-            <button
+-              key={wish.id}
+-              type="button"
+-              onClick={() => setActiveWish(wish)}
+-              className={`absolute ${positions[index % positions.length]} grid size-12 place-items-center rounded-full bg-white text-midnight shadow-gold transition hover:scale-110`}
+-              aria-label={`Reveal wish ${index + 1}`}
+-            >
+-              ✦
+-            </button>
++        <p className="mt-3 max-w-xl text-sm leading-7 text-white/60">
++          Tap a star to trace a new wish into the sky.
++        </p>
++
++        <div className="relative mt-12 min-h-[360px] overflow-hidden rounded-lg border border-white/10 bg-midnight/60 sm:min-h-[460px]">
++          {BACKDROP_STARS.map((star) => (
++            <span
++              key={star.id}
++              className="absolute rounded-full bg-white/50 animate-twinkle"
++              style={{
++                left: `${star.left}%`,
++                top: `${star.top}%`,
++                width: star.size,
++                height: star.size,
++                animationDelay: `${star.delay}s`,
++              }}
++              aria-hidden
++            />
+           ))}
+-          <GlassCard className="absolute bottom-6 left-6 right-6 p-6">
+-            <p className="text-lg leading-8 text-white">{activeWish?.wishText}</p>
+-          </GlassCard>
++
++          {linePath && (
++            <svg
++              className="absolute inset-0 size-full"
++              viewBox="0 0 100 100"
++              preserveAspectRatio="none"
++              aria-hidden
++            >
++              {(() => {
++                const trimmed = trimLineToStarEdges(linePath.from, linePath.to);
++                return (
++                  <motion.line
++                    key={`${previousIndex}-${activeIndex}`}
++                    x1={trimmed.x1}
++                    y1={trimmed.y1}
++                    x2={trimmed.x2}
++                    y2={trimmed.y2}
++                    stroke="rgba(250,204,21,.85)"
++                    strokeWidth="0.4"
++                    strokeLinecap="round"
++                    initial={{ pathLength: 0, opacity: 0 }}
++                    animate={{ pathLength: 1, opacity: 1 }}
++                    transition={{ duration: reducedMotion ? 0 : 0.7, ease: "easeInOut" }}
++                  />
++                );
++              })()}
++            </svg>
++          )}
++
++          {siteContent.wishes.map((wish, index) => {
++            const pos = positions[index];
++            const isActive = index === activeIndex;
++            return (
++              <motion.button
++                key={wish.id}
++                type="button"
++                onClick={() => selectWish(index)}
++                initial={{ opacity: 0, scale: 0 }}
++                whileInView={{ opacity: 1, scale: 1 }}
++                viewport={{ once: true }}
++                transition={{ duration: 0.5, delay: index * 0.12 }}
++                whileHover={reducedMotion ? undefined : { scale: 1.15 }}
++                className="absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center p-2"
++                style={{ left: `${pos.left}%`, top: `${pos.top}%` }}
++                aria-label={`Reveal wish ${index + 1}`}
++                aria-pressed={isActive}
++              >
++                {isActive && (
++                  <motion.span
++                    layoutId="active-wish-ring"
++                    className="absolute size-12 rounded-full border border-stargold/70"
++                    animate={{ scale: [1, 1.4], opacity: [0.6, 0] }}
++                    transition={{
++                      duration: 1.6,
++                      repeat: reducedMotion ? 0 : Infinity,
++                      ease: "easeOut",
++                    }}
++                  />
++                )}
++                <span
++                  className={`grid size-9 place-items-center rounded-full text-lg transition-all ${
++                    isActive
++                      ? "scale-110 bg-stargold text-midnight shadow-gold"
++                      : "animate-twinkle bg-white/80 text-midnight shadow-gold/40"
++                  }`}
++                >
++                  ✦
++                </span>
++              </motion.button>
++            );
++          })}
+         </div>
++
++        <AnimatePresence mode="wait">
++          <motion.div
++            key={activeWish?.id}
++            initial={{ opacity: 0, y: 12 }}
++            animate={{ opacity: 1, y: 0 }}
++            exit={{ opacity: 0, y: -12 }}
++            transition={{ duration: 0.4 }}
++          >
++            <GlassCard className="mt-6 p-6">
++              <p className="text-lg leading-8 text-white" aria-live="polite">
++                {activeWish?.wishText}
++              </p>
++            </GlassCard>
++          </motion.div>
++        </AnimatePresence>
+       </div>
+     </section>
+   );
+diff --git a/lib/constants.ts b/lib/constants.ts
+index 900ad41..b116896 100644
+--- a/lib/constants.ts
++++ b/lib/constants.ts
+@@ -6,7 +6,7 @@ export const sectionIds = [
+   "reasons",
+   "chat",
+   "wishes",
+-  "quotes",
++  "lock",
+   "cake",
+   "letter",
+   "surprise",
+diff --git a/lib/content.ts b/lib/content.ts
+index 862c0d7..bf9261e 100644
+--- a/lib/content.ts
++++ b/lib/content.ts
+@@ -119,7 +119,11 @@ export const siteContent: SiteContent = {
+     { id: "wish-4", shapeId: "star-shape-4", wishText: "REPLACE_ME" },
+   ],
+ 
+-  quotes: ["REPLACE_ME", "REPLACE_ME", "REPLACE_ME"],
++  lockPuzzle: {
++    question: "2 + 2 = ?",
++    answer: "4",
++    rewardMessage: "You have to admit now... you're VERY intelligent.",
++  },
+ 
+   letter: {
+     body: "REPLACE_ME\n\nREPLACE_ME (use \\n\\n for a new paragraph)\n\nREPLACE_ME",
+diff --git a/types/content.ts b/types/content.ts
+index d855c8f..5b6e579 100644
+--- a/types/content.ts
++++ b/types/content.ts
+@@ -45,6 +45,12 @@ export type Wish = {
+   wishText: string;
+ };
+ 
++export type LockPuzzle = {
++  question: string;
++  answer: string;
++  rewardMessage: string;
++};
++
+ export type SiteContent = {
+   recipientName: string;
+   relationship: string;
+@@ -56,7 +62,7 @@ export type SiteContent = {
+   reasons: Reason[];
+   chatMessages: ChatMessage[];
+   wishes: Wish[];
+-  quotes: string[];
++  lockPuzzle: LockPuzzle;
+   letter: {
+     body: string;
+     signature: string;
