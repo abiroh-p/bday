@@ -15,21 +15,21 @@ export const siteContent: SiteContent = {
   memories: [
     {
       id: "memory-1",
-      image: "/images/memories/placeholder-1.svg",
+      image: "/images/memories/placeholder-1.png",
       caption: "REPLACE_ME - what happened in this photo?",
       effect: "confetti",
       soundSrc: "/audio/balloon-pop.mp3",
     },
     {
       id: "memory-2",
-      image: "/images/memories/placeholder-2.svg",
+      image: "/images/memories/placeholder-2.png",
       caption: "REPLACE_ME",
       effect: "stars",
       soundSrc: "/audio/balloon-pop.mp3",
     },
     {
       id: "memory-3",
-      image: "/images/memories/placeholder-3.svg",
+      image: "/images/memories/placeholder-3.jpeg",
       caption: "REPLACE_ME",
       
       effect: "sound",
@@ -37,21 +37,21 @@ export const siteContent: SiteContent = {
     },
     {
       id: "memory-4",
-      image: "/images/memories/placeholder-1.svg",
+      image: "/images/memories/placeholder-4.jpeg",
       caption: "REPLACE_ME",
       effect: "stars",
       soundSrc: "/audio/balloon-pop.mp3",
     },
     {
       id: "memory-5",
-      image: "/images/memories/placeholder-2.svg",
+      image: "/images/memories/placeholder-5.jpeg",
       caption: "REPLACE_ME",
       effect: "confetti",
       soundSrc: "/audio/balloon-pop.mp3",
     },
     {
       id: "memory-6",
-      image: "/images/memories/placeholder-3.svg",
+      image: "/images/memories/placeholder-6.jpeg",
       caption: "REPLACE_ME",
       effect: "stars",
       soundSrc: "/audio/balloon-pop.mp3",

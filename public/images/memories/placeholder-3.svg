@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675" role="img" aria-label="Memory placeholder three">
-  <rect width="900" height="675" fill="#050816"/>
-  <rect x="130" y="95" width="640" height="485" rx="44" fill="#93c5fd" opacity=".4"/>
-  <circle cx="450" cy="330" r="150" fill="#facc15" opacity=".22"/>
-  <text x="450" y="350" text-anchor="middle" font-family="Georgia, serif" font-size="58" fill="white">Memory 3</text>
-</svg>
