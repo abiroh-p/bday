@@ -24,3 +24,5 @@ Thumbs.db
 
 # Optional: lock dir for some tools
 .pnpm-store/
+# TypeScript build cache
+tsconfig.tsbuildinfo
