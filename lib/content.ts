@@ -35,6 +35,27 @@ export const siteContent: SiteContent = {
       effect: "sound",
       soundSrc: "/audio/balloon-pop.mp3",
     },
+    {
+      id: "memory-4",
+      image: "/images/memories/placeholder-1.svg",
+      caption: "REPLACE_ME",
+      effect: "stars",
+      soundSrc: "/audio/balloon-pop.mp3",
+    },
+    {
+      id: "memory-5",
+      image: "/images/memories/placeholder-2.svg",
+      caption: "REPLACE_ME",
+      effect: "confetti",
+      soundSrc: "/audio/balloon-pop.mp3",
+    },
+    {
+      id: "memory-6",
+      image: "/images/memories/placeholder-3.svg",
+      caption: "REPLACE_ME",
+      effect: "stars",
+      soundSrc: "/audio/balloon-pop.mp3",
+    },
   ],
 
   timeline: [

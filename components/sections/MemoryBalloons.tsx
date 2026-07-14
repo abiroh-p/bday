@@ -24,7 +24,7 @@ export function MemoryBalloons() {
   const openMemory = (memory: Memory) => {
     setActive(memory);
     setConfetti(memory.effect === "confetti");
-    if (memory.effect === "sound" && memory.soundSrc) {
+    if (memory.soundSrc) {
       const audio = new Audio(memory.soundSrc);
       audio.volume = 0.35;
       audio.play().catch((err) => {

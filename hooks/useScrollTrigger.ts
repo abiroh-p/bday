@@ -28,8 +28,8 @@ export function useScrollTrigger(selector = "[data-scene]") {
             clearProps: "transform",
             scrollTrigger: {
               trigger: scene,
-              start: "top 82%",
-              toggleActions: "play none none reverse",
+              start: "top 94%",
+              toggleActions: "play none none none",
             },
           },
         );
