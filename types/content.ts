@@ -73,7 +73,13 @@ export type SiteContent = {
     signature: string;
   };
   finale: {
-    line1: string;
-    line2: string;
+    // Shown briefly as the shooting star crosses, before the sunrise begins.
+    preShootingLines: string[];
+    // Shown one at a time near the horizon as the sky brightens.
+    sunriseLines: string[];
+    // Shown once, right where the paper airplane disappears.
+    airplaneLine: string;
+    // Only revealed if she taps the one star left in the morning sky.
+    hiddenMessage: string;
   };
 };

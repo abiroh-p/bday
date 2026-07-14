@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { StarFormation } from "@/components/effects/StarFormation";
-import { useConstellationProgress } from "@/lib/constellation-progress";
+import { SunriseFinale } from "@/components/effects/SunriseFinale";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { resolveFinaleLine, siteContent } from "@/lib/content";
 
 export function LastSurprise() {
-  const progress = useConstellationProgress();
   const [active, setActive] = useState(false);
+
+  const sunriseLines = siteContent.finale.sunriseLines.map(resolveFinaleLine);
 
   return (
     <section id="surprise" className="cinematic-section grid place-items-center" data-scene>
@@ -22,11 +22,12 @@ export function LastSurprise() {
           <GlowButton onClick={() => setActive(true)}>One Last Surprise</GlowButton>
         </div>
       </div>
-      <StarFormation
-        key={active ? "constellation-open" : "constellation-waiting"}
+      <SunriseFinale
         active={active}
-        line1={resolveFinaleLine(siteContent.finale.line1)}
-        line2={resolveFinaleLine(siteContent.finale.line2)}
+        preShootingLines={siteContent.finale.preShootingLines}
+        sunriseLines={sunriseLines}
+        airplaneLine={siteContent.finale.airplaneLine}
+        hiddenMessage={siteContent.finale.hiddenMessage}
       />
     </section>
   );

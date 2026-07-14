@@ -177,13 +177,20 @@ export const siteContent: SiteContent = {
   },
 
   letter: {
-    body: "REPLACE_ME\n\nREPLACE_ME (use \\n\\n for a new paragraph)\n\nREPLACE_ME",
-    signature: "REPLACE_ME",
+    body: "Ahh... through this letter, I don't have much to say.\n\nI just want you to know that I'm truly grateful to have you as my friend.\n\nThank you for being a part of my life. I hope you always stay as happy, kind, and wonderful as you are.",
+    signature: "With lots of gratitude ❤️",
   },
 
   finale: {
-    line1: "Happy Birthday, {name}",
-    line2: "Thank you for being the most amazing {relationship}.",
+    preShootingLines: ["Before tonight ends...", "There's just one last thing..."],
+    sunriseLines: [
+      "Every sunrise is another chance\nto make beautiful memories.",
+      "Here's to another year\nof laughter, adventures,\nand unforgettable moments.",
+      "Happy Birthday,\n{name}.",
+    ],
+    airplaneLine: "See you in our next adventure.",
+    hiddenMessage:
+      "If you found this...\n\nYou officially explored every corner of my little birthday universe.\n\nThank you for taking this journey.",
   },
 };
 
