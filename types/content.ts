@@ -45,6 +45,16 @@ export type Wish = {
   wishText: string;
 };
 
+export type LockPuzzle = {
+  question: string;
+  answer: string;
+  rewardMessage: string;
+};
+
+export type CakeContent = {
+  blowMessages: string[];
+};
+
 export type SiteContent = {
   recipientName: string;
   relationship: string;
@@ -56,7 +66,8 @@ export type SiteContent = {
   reasons: Reason[];
   chatMessages: ChatMessage[];
   wishes: Wish[];
-  quotes: string[];
+  lockPuzzle: LockPuzzle;
+  cake: CakeContent;
   letter: {
     body: string;
     signature: string;

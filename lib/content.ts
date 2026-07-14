@@ -1,7 +1,7 @@
 import type { SiteContent } from "@/types/content";
 
 export const siteContent: SiteContent = {
-  recipientName: "Natasha Rai",
+  recipientName: "Natasha",
   relationship: "Friend",
   birthdayDate: "29th July",
 
@@ -119,7 +119,19 @@ export const siteContent: SiteContent = {
     { id: "wish-4", shapeId: "star-shape-4", wishText: "REPLACE_ME" },
   ],
 
-  quotes: ["REPLACE_ME", "REPLACE_ME", "REPLACE_ME"],
+  lockPuzzle: {
+    question: "2 + 2 = ?",
+    answer: "4",
+    rewardMessage: "Gyaaani cha haii mero saathi ta purrrraiiiiii .",
+  },
+
+  cake: {
+    blowMessages: [
+      "Come on... put some power into it!",
+      "Almost — one more big breath!",
+      "There it is. That smile is everything.",
+    ],
+  },
 
   letter: {
     body: "REPLACE_ME\n\nREPLACE_ME (use \\n\\n for a new paragraph)\n\nREPLACE_ME",

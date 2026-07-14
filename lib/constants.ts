@@ -6,7 +6,7 @@ export const sectionIds = [
   "reasons",
   "chat",
   "wishes",
-  "quotes",
+  "lock",
   "cake",
   "letter",
   "surprise",

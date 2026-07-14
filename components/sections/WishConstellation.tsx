@@ -38,7 +38,7 @@ function getPosition(index: number) {
 // How far (in normalized 0-100 viewBox units) to pull each line endpoint
 // back from the star's center so the line visibly touches the star's rim
 // instead of disappearing underneath its center.
-const STAR_TOUCH_RADIUS = 3;
+const STAR_TOUCH_RADIUS = 2.6;
 
 function trimLineToStarEdges(
   from: { left: number; top: number },

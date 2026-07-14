@@ -3,11 +3,11 @@
 import dynamic from "next/dynamic";
 import { BirthdayCake } from "@/components/sections/BirthdayCake";
 import { FinalLetter } from "@/components/sections/FinalLetter";
-import { FloatingQuotes } from "@/components/sections/FloatingQuotes";
 import { FunnyChat } from "@/components/sections/FunnyChat";
 import { IntroSection } from "@/components/sections/IntroSection";
 import { JourneyTimeline } from "@/components/sections/JourneyTimeline";
 import { LastSurprise } from "@/components/sections/LastSurprise";
+import { LockedReward } from "@/components/sections/LockedReward";
 import { MemoryBalloons } from "@/components/sections/MemoryBalloons";
 import { MemoryWall } from "@/components/sections/MemoryWall";
 import { ReasonsFlipCards } from "@/components/sections/ReasonsFlipCards";
@@ -32,7 +32,7 @@ export default function Page() {
       <ReasonsFlipCards />
       <FunnyChat />
       <WishConstellation />
-      <FloatingQuotes />
+      <LockedReward />
       <BirthdayCake />
       <FinalLetter />
       <LastSurprise />

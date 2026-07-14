@@ -54,6 +54,16 @@ export interface ConstellationWish {
   wishText: string;
 }
 
+export interface CakeContent {
+  blowMessages: string[];
+}
+
+export interface LockPuzzle {
+  question: string;
+  answer: string;
+  rewardMessage: string;
+}
+
 export interface FinalLetter {
   body: string; // supports \n for paragraph breaks
   signature: string;
@@ -71,7 +81,8 @@ export interface SiteContent {
   reasons: ReasonCard[];
   chatMessages: ChatMessage[];
   wishes: ConstellationWish[];
-  quotes: string[];
+  lockPuzzle: LockPuzzle;
+  cake: CakeContent;
   letter: FinalLetter;
 
   finale: {
