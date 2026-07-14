@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { StarFormation } from "@/components/effects/StarFormation";
+import { useConstellationProgress } from "@/lib/constellation-progress";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { resolveFinaleLine, siteContent } from "@/lib/content";
 
 export function LastSurprise() {
+  const progress = useConstellationProgress();
   const [active, setActive] = useState(false);
 
   return (
@@ -21,6 +23,7 @@ export function LastSurprise() {
         </div>
       </div>
       <StarFormation
+        key={active ? "constellation-open" : "constellation-waiting"}
         active={active}
         line1={resolveFinaleLine(siteContent.finale.line1)}
         line2={resolveFinaleLine(siteContent.finale.line2)}

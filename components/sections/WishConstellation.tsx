@@ -1,27 +1,40 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { openWish } from "@/lib/constellation-progress";
 import { siteContent } from "@/lib/content";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-// Hand-placed scatter slots so stars read as an organic constellation
-// rather than a grid. Extra wishes beyond this list wrap with a small
-// deterministic jitter so nothing overlaps.
+// Hand-placed scatter slots so the wishes read like an organic
+// constellation instead of a grid.
 const SCATTER_SLOTS: [number, number][] = [
-  [12, 22],
-  [30, 10],
-  [48, 26],
-  [64, 14],
-  [80, 24],
-  [92, 40],
-  [8, 52],
-  [24, 66],
-  [40, 48],
-  [58, 64],
-  [74, 50],
-  [88, 66],
+  [14, 20],
+  [22, 12],
+  [31, 25],
+  [40, 15],
+  [50, 23],
+  [60, 12],
+  [70, 24],
+  [80, 16],
+  [89, 31],
+  [84, 45],
+  [74, 58],
+  [63, 68],
+  [51, 75],
+  [39, 69],
+  [28, 60],
+  [18, 49],
+  [12, 36],
+  [21, 29],
+  [31, 40],
+  [42, 51],
+  [53, 56],
+  [64, 50],
+  [75, 39],
+  [85, 28],
+  [57, 35],
 ];
 
 function getPosition(index: number) {
@@ -36,8 +49,7 @@ function getPosition(index: number) {
 }
 
 // How far (in normalized 0-100 viewBox units) to pull each line endpoint
-// back from the star's center so the line visibly touches the star's rim
-// instead of disappearing underneath its center.
+// back from the star's center so the line visibly touches the star's rim.
 const STAR_TOUCH_RADIUS = 2.6;
 
 function trimLineToStarEdges(
@@ -58,8 +70,6 @@ function trimLineToStarEdges(
   };
 }
 
-// Purely decorative backdrop stars, deterministic so there's no
-// server/client hydration mismatch.
 const BACKDROP_STARS = Array.from({ length: 45 }, (_, index) => ({
   id: index,
   left: (index * 53) % 100,
@@ -71,7 +81,7 @@ const BACKDROP_STARS = Array.from({ length: 45 }, (_, index) => ({
 export function WishConstellation() {
   const reducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const previousIndexRef = useRef<number | null>(null);
+  const [previousIndex, setPreviousIndex] = useState<number | null>(null);
 
   const positions = useMemo(
     () => siteContent.wishes.map((_, index) => getPosition(index)),
@@ -79,7 +89,6 @@ export function WishConstellation() {
   );
 
   const activeWish = siteContent.wishes[activeIndex];
-  const previousIndex = previousIndexRef.current;
   const linePath =
     previousIndex !== null
       ? { from: positions[previousIndex], to: positions[activeIndex] }
@@ -87,8 +96,9 @@ export function WishConstellation() {
 
   function selectWish(index: number) {
     if (index === activeIndex) return;
-    previousIndexRef.current = activeIndex;
+    setPreviousIndex(activeIndex);
     setActiveIndex(index);
+    openWish(siteContent.wishes[index]?.id ?? "");
   }
 
   return (
@@ -123,24 +133,16 @@ export function WishConstellation() {
               preserveAspectRatio="none"
               aria-hidden
             >
-              {(() => {
-                const trimmed = trimLineToStarEdges(linePath.from, linePath.to);
-                return (
-                  <motion.line
-                    key={`${previousIndex}-${activeIndex}`}
-                    x1={trimmed.x1}
-                    y1={trimmed.y1}
-                    x2={trimmed.x2}
-                    y2={trimmed.y2}
-                    stroke="rgba(250,204,21,.85)"
-                    strokeWidth="0.4"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: reducedMotion ? 0 : 0.7, ease: "easeInOut" }}
-                  />
-                );
-              })()}
+              <motion.line
+                key={`${previousIndex}-${activeIndex}`}
+                {...trimLineToStarEdges(linePath.from, linePath.to)}
+                stroke="rgba(250,204,21,.85)"
+                strokeWidth="0.4"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: reducedMotion ? 0 : 0.7, ease: "easeInOut" }}
+              />
             </svg>
           )}
 

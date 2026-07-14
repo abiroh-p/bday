@@ -1,19 +1,22 @@
 "use client";
 
 import { useMemo } from "react";
+import { useConstellationProgress } from "@/lib/constellation-progress";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function FloatingParticles() {
   const reducedMotion = useReducedMotion();
+  const progress = useConstellationProgress();
+  const particleCount = reducedMotion ? 8 : Math.round(24 + progress.openedWishCount * 1.2);
   const particles = useMemo(
     () =>
-      Array.from({ length: reducedMotion ? 8 : 30 }, (_, index) => ({
+      Array.from({ length: particleCount }, (_, index) => ({
         id: index,
         left: (index * 23) % 100,
         top: (index * 41) % 100,
         delay: index * 0.18,
       })),
-    [reducedMotion],
+    [particleCount],
   );
 
   return (
@@ -26,6 +29,7 @@ export function FloatingParticles() {
             left: `${particle.left}%`,
             top: `${particle.top}%`,
             animationDelay: `${particle.delay}s`,
+            opacity: 0.45 + progress.openedWishCount * 0.015,
           }}
         />
       ))}
