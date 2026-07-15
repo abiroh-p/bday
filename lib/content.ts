@@ -16,21 +16,21 @@ export const siteContent: SiteContent = {
     {
       id: "memory-1",
       image: "/images/memories/placeholder-1.png",
-      caption: "REPLACE_ME - what happened in this photo?",
+      caption: "",
       effect: "confetti",
       soundSrc: "/audio/balloon-pop.mp3",
     },
     {
       id: "memory-2",
       image: "/images/memories/placeholder-2.png",
-      caption: "REPLACE_ME",
+      caption: "",
       effect: "stars",
       soundSrc: "/audio/balloon-pop.mp3",
     },
     {
       id: "memory-3",
       image: "/images/memories/placeholder-3.jpeg",
-      caption: "REPLACE_ME",
+      caption: "",
       
       effect: "sound",
       soundSrc: "/audio/balloon-pop.mp3",
@@ -38,21 +38,21 @@ export const siteContent: SiteContent = {
     {
       id: "memory-4",
       image: "/images/memories/placeholder-4.jpeg",
-      caption: "REPLACE_ME",
+      caption: "",
       effect: "stars",
       soundSrc: "/audio/balloon-pop.mp3",
     },
     {
       id: "memory-5",
       image: "/images/memories/placeholder-5.jpeg",
-      caption: "REPLACE_ME",
+      caption: "",
       effect: "confetti",
       soundSrc: "/audio/balloon-pop.mp3",
     },
     {
       id: "memory-6",
       image: "/images/memories/placeholder-6.jpeg",
-      caption: "REPLACE_ME",
+      caption: "",
       effect: "stars",
       soundSrc: "/audio/balloon-pop.mp3",
     },
@@ -188,7 +188,7 @@ export const siteContent: SiteContent = {
       "Here's to another year\nof laughter, adventures,\nand unforgettable moments.",
       "Happy Birthday,\n{name}.",
     ],
-    airplaneLine: "See you in our next adventure.",
+    airplaneLine: "Aboo... I really hope you liked it.. see yaaaaa soooooooonnnnn",
     hiddenMessage:
       "If you found this...\n\nYou officially explored every corner of my little birthday universe.\n\nThank you for taking this journey.",
   },
