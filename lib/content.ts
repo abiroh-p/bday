@@ -61,9 +61,9 @@ export const siteContent: SiteContent = {
   timeline: [
     {
       id: "milestone-1",
-      title: "We started talking...5th sem dekhin ta ho",
-      description: "",
-      image: "/images/timeline/placeholder-1.png",
+      title: "",
+      description: "THE START",
+      image: "/images/timeline/placeholder-1.jpeg",
       date: "",
     },
     {
