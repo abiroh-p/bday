@@ -45,10 +45,29 @@ export type Wish = {
   wishText: string;
 };
 
-export type LockPuzzle = {
-  question: string;
-  answer: string;
-  rewardMessage: string;
+export type QuizQuestion = {
+  emoji: string;
+  options: string[];
+  answerIndex: number;
+};
+
+export type RewardOption = {
+  id: string;
+  label: string;
+};
+
+export type RewardChoice = {
+  questions: QuizQuestion[];
+  // Exactly 3 options. The 3rd is the "real" one — whichever she taps,
+  // the scene resolves to this same outcome, just with a different message.
+  options: RewardOption[];
+  // A funny photo shown alongside the reveal message.
+  photo: string;
+  // Shown when she taps the 3rd option directly.
+  directChoiceMessage: string;
+  // Shown when she taps the 1st or 2nd option, right after it redirects
+  // to the same outcome as the 3rd.
+  redirectMessage: string;
 };
 
 export type CakeContent = {
@@ -66,7 +85,7 @@ export type SiteContent = {
   reasons: Reason[];
   chatMessages: ChatMessage[];
   wishes: Wish[];
-  lockPuzzle: LockPuzzle;
+  rewardChoice: RewardChoice;
   cake: CakeContent;
   letter: {
     body: string;

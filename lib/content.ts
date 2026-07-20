@@ -162,10 +162,32 @@ export const siteContent: SiteContent = {
     { id: "wish-25", shapeId: "star-shape-25", wishText: "I hope your next chapter feels like a wish coming true." },
   ],
 
-  lockPuzzle: {
-    question: "2 + 2 = ?",
-    answer: "4",
-    rewardMessage: "Gyaaani cha haii mero saathi ta purrrraiiiiii .",
+  rewardChoice: {
+    questions: [
+      {
+        emoji: "🍕🍝🏛️",
+        options: ["Italy", "France", "Greece"],
+        answerIndex: 0,
+      },
+      {
+        emoji: "🗼🍣⛩️",
+        options: ["China", "Japan", "South Korea"],
+        answerIndex: 1,
+      },
+      {
+        emoji: "🗽🍔🦅",
+        options: ["Canada", "UK", "USA"],
+        answerIndex: 2,
+      },
+    ],
+    options: [
+      { id: "savana", label: "Savana Gift Card" },
+      { id: "amazon", label: "Amazon Gift Card" },
+      { id: "friend", label: "No need, I've got a good looking intelligent friend" },
+    ],
+    photo: "/images/reward/placeholder.jpeg",
+    directChoiceMessage: "Thank you for choosing me. I knew you would choose me — you're the best.",
+    redirectMessage: "I knew you would choose me 😂. Just kidding , hopefully you smiled ",
   },
 
   cake: {
