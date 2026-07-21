@@ -61,8 +61,8 @@ export const siteContent: SiteContent = {
   timeline: [
     {
       id: "milestone-1",
-      title: "",
-      description: "THE START",
+      title: "THE START",
+      description: "",
       image: "/images/timeline/placeholder-1.jpeg",
       date: "",
     },
@@ -75,14 +75,14 @@ export const siteContent: SiteContent = {
     },
     {
       id: "milestone-3",
-      title: "Late-night timepass : )",
+      title: "Stronger Together",
       description: "",
       image: "/images/timeline/placeholder-3.jpeg",
       date: "",
     },
     {
       id: "milestone-4",
-      title: "Crazy adventures",
+      title: "Always feels nice traveling and hanging out with you. ❤️",
       description: "",
       image: "/images/timeline/placeholder-4.jpeg",
       date: "",
