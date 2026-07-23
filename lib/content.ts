@@ -82,7 +82,7 @@ export const siteContent: SiteContent = {
     },
     {
       id: "milestone-4",
-      title: "Always feels nice traveling and hanging out with you. ❤️",
+      title: "Always feels nice traveling and hanging out with you.",
       description: "",
       image: "/images/timeline/placeholder-4.jpeg",
       date: "",
@@ -186,14 +186,14 @@ export const siteContent: SiteContent = {
       { id: "friend", label: "No need, I've got a good looking intelligent friend" },
     ],
     photo: "/images/reward/placeholder.jpeg",
-    directChoiceMessage: "Thank you for choosing me. I knew you would choose me — you're the best.",
+    directChoiceMessage: "Thank you for choosing me. I knew you would choose me, you're the best.",
     redirectMessage: "I knew you would choose me 😂. Just kidding , hopefully you smiled ",
   },
 
   cake: {
     blowMessages: [
-      "Come on... put some power into it!",
-      "Almost — one more big breath!",
+      "Come on Natasha... put some power into it!",
+      "Almost, one more big breath!",
       "There it is. That smile is everything.",
     ],
   },
@@ -208,7 +208,7 @@ export const siteContent: SiteContent = {
     sunriseLines: [
       "Every sunrise is another chance\nto make beautiful memories.",
       "Here's to another year\nof laughter, adventures,\nand unforgettable moments.",
-      "Happy Birthday,\n{name}.",
+      "Happy Birthday,\nSuhana.",
     ],
     airplaneLine: "Aboo... I really hope you liked it.. see yaaaaa soooooooonnnnn",
     hiddenMessage:
