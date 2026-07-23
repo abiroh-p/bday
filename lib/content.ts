@@ -15,7 +15,7 @@ export const siteContent: SiteContent = {
   memories: [
     {
       id: "memory-1",
-      image: "/images/memories/placeholder-1.png",
+      image: "/images/memories/placeholder-1.jpeg",
       caption: "",
       effect: "confetti",
       soundSrc: "/audio/balloon-pop.mp3",
